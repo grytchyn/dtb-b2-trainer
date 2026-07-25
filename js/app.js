@@ -201,8 +201,15 @@
     item.options.forEach(o => {
       html += `<div class="matching-item"><strong>${o.id})</strong> ${o.text}
         <button class="btn-translate toggle-translate" data-target="o${o.id}">🇷🇺</button>
-        <div class="translation-text" id="o${o.id}">${o.translation || ''}</div>
-      </div>`;
+        <div class="translation-text" id="o${o.id}">${o.translation || ''}</div>`;
+      if (o.full_text) {
+        html += `<button class="btn-translate toggle-fulltext" data-target="ft${o.id}">📖 Показать полный текст</button>
+        <div class="fulltext-text" id="ft${o.id}" style="display:none;background:var(--bg-secondary);padding:10px 14px;border-radius:8px;margin-top:6px;font-size:0.82rem;color:var(--text-secondary);border-left:3px solid var(--accent-blue);">${o.full_text}
+          <button class="btn-translate toggle-translate" data-target="ftr${o.id}">🇷🇺</button>
+          <div class="translation-text" id="ftr${o.id}">${o.full_text_ru || ''}</div>
+        </div>`;
+      }
+      html += `</div>`;
     });
     
     html += `</div></div>`;
@@ -563,6 +570,23 @@
         if (transBlock) {
           transBlock.classList.toggle('show');
           this.textContent = transBlock.classList.contains('show') ? '🇷🇺 Скрыть перевод' : '🇷🇺 Показать перевод';
+        }
+      });
+    });
+    
+    // Full-text toggle buttons
+    questionArea.querySelectorAll('.toggle-fulltext').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const target = this.dataset.target;
+        const textBlock = document.getElementById(target);
+        if (textBlock) {
+          if (textBlock.style.display === 'none' || !textBlock.style.display) {
+            textBlock.style.display = 'block';
+            this.textContent = '📖 Скрыть полный текст';
+          } else {
+            textBlock.style.display = 'none';
+            this.textContent = '📖 Показать полный текст';
+          }
         }
       });
     });
