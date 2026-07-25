@@ -161,7 +161,7 @@
     return item.id || `${state.currentCategory}_${state.currentIndex}`;
   }
 
-  // ===== MATCHING (Lesen 1) =====
+  // ===== MATCHING (Lesen 1) — кнопки a-h с мгновенной проверкой =====
   function renderMatching(item) {
     const key = getItemKey(item);
     const userAnswers = state.answers[key] || {};
@@ -181,31 +181,42 @@
     
     item.persons.forEach(p => {
       const val = userAnswers[p.id] || '';
+      
       html += `
-        <div class="matching-item">
-          <span class="person-label">${p.id}.</span> ${p.text}
-          <button class="btn-translate toggle-translate" data-target="p${p.id}">🇷🇺</button>
-          <div class="translation-text" id="p${p.id}">${p.translation || ''}</div>
-          <select class="matching-select" data-person="${p.id}" data-key="${key}">
-            <option value="">— выбрать —</option>
+        <div class="matching-item person-block">
+          <div class="person-text"><span class="person-label">${p.id}.</span> ${p.text}
+            <button class="btn-translate toggle-translate" data-target="p${p.id}">🇷🇺</button>
+            <div class="translation-text" id="p${p.id}">${p.translation || ''}</div>
+          </div>
+          <div class="option-buttons" data-key="${key}" data-person="${p.id}">
       `;
+      
       item.options.forEach(o => {
-        html += `<option value="${o.id}" ${val === o.id ? 'selected' : ''}>${o.id}) ${o.text}</option>`;
+        const selected = val === o.id;
+        let cls = 'opt-btn';
+        if (selected && val === p.correct) cls += ' opt-correct opt-disabled';
+        else if (selected && val !== p.correct) cls += ' opt-wrong opt-disabled';
+        else if (selected) cls += ' opt-selected';
+        if (state.checked[key]) cls += ' opt-disabled';
+        html += `<button class="${cls}" data-value="${o.id}">${o.id}</button>`;
       });
-      html += `</select></div>`;
+      
+      html += `</div></div>`;
     });
     
     html += `</div><div class="matching-column">
       <div style="font-weight:600;color:var(--text-secondary);margin-bottom:8px;font-size:0.85rem;">🏷️ Überschriften</div>`;
     
+    // Right column: full texts always visible
     item.options.forEach(o => {
-      html += `<div class="matching-item"><strong>${o.id})</strong> ${o.text}
-        <button class="btn-translate toggle-translate" data-target="o${o.id}">🇷🇺</button>
-        <div class="translation-text" id="o${o.id}">${o.translation || ''}</div>`;
+      html += `<div class="matching-item opt-card">
+        <div class="opt-header"><strong>${o.id})</strong> ${o.text}
+          <button class="btn-translate toggle-translate" data-target="o${o.id}">🇷🇺</button>
+          <div class="translation-text" id="o${o.id}">${o.translation || ''}</div>
+        </div>`;
       if (o.full_text) {
-        html += `<button class="btn-translate toggle-fulltext" data-target="ft${o.id}">📖 Показать полный текст</button>
-        <div class="fulltext-text" id="ft${o.id}" style="display:none;background:var(--bg-secondary);padding:10px 14px;border-radius:8px;margin-top:6px;font-size:0.82rem;color:var(--text-secondary);border-left:3px solid var(--accent-blue);">${o.full_text}
-          <button class="btn-translate toggle-translate" data-target="ftr${o.id}">🇷🇺</button>
+        html += `<div class="opt-fulltext">${o.full_text}
+          <button class="btn-translate toggle-translate" data-target="ftr${o.id}">🇷🇺 Показать перевод</button>
           <div class="translation-text" id="ftr${o.id}">${o.full_text_ru || ''}</div>
         </div>`;
       }
@@ -216,18 +227,63 @@
     
     questionArea.innerHTML = html;
     
-    // Bind events
-    questionArea.querySelectorAll('.matching-select').forEach(sel => {
-      sel.addEventListener('change', function() {
-        const pk = this.dataset.key;
-        const pid = parseInt(this.dataset.person);
+    // Bind option button clicks (instant check)
+    questionArea.querySelectorAll('.opt-btn:not(.opt-disabled)').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const parentDiv = this.closest('.option-buttons');
+        const pk = parentDiv.dataset.key;
+        const pid = parseInt(parentDiv.dataset.person);
+        const val = this.dataset.value;
+        const person = item.persons.find(p => p.id === pid);
+        
+        // Deselect all in this group
+        parentDiv.querySelectorAll('.opt-btn').forEach(b => {
+          b.classList.remove('opt-selected', 'opt-correct', 'opt-wrong');
+        });
+        this.classList.add('opt-selected');
+        
+        // Store answer
         if (!state.answers[pk]) state.answers[pk] = {};
-        state.answers[pk][pid] = this.value;
+        state.answers[pk][pid] = val;
+        
+        // Instant check: green for correct, red+show correct for wrong
+        if (val === person.correct) {
+          this.classList.remove('opt-selected');
+          this.classList.add('opt-correct');
+        } else {
+          this.classList.remove('opt-selected');
+          this.classList.add('opt-wrong');
+          parentDiv.querySelectorAll('.opt-btn').forEach(b => {
+            if (b.dataset.value === person.correct) {
+              b.classList.add('opt-correct');
+            }
+          });
+        }
+        
+        // Disable buttons for this person
+        parentDiv.querySelectorAll('.opt-btn').forEach(b => b.classList.add('opt-disabled'));
+        
+        updateMatchingScore(key, item);
         saveProgress();
       });
     });
     
     bindTranslateButtons();
+  }
+  
+  function updateMatchingScore(key, item) {
+    const userAnswers = state.answers[key] || {};
+    let correct = 0;
+    let total = (item.persons || []).length;
+    (item.persons || []).forEach(p => {
+      if (userAnswers[p.id] && userAnswers[p.id] === p.correct) correct++;
+    });
+    state.correctCount += correct - (state._prevMatchingScore || 0);
+    state._prevMatchingScore = correct;
+    state.answeredQuestions = total;
+    scoreCorrect.textContent = state.correctCount;
+    scoreTotal.textContent = state.answeredQuestions;
+    updateGlobalStats();
   }
 
   // ===== FORUM MATCHING (Lesen 3) =====

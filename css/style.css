@@ -353,6 +353,74 @@ body {
   margin-right: 4px;
 }
 
+/* Person block with option buttons */
+.person-block { padding: 12px; }
+.person-text { margin-bottom: 8px; line-height: 1.5; }
+
+/* Option buttons (a-h) grid */
+.option-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.opt-btn {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: 2px solid var(--border-color);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.opt-btn:hover:not(.opt-disabled) {
+  border-color: var(--accent-blue);
+  background: rgba(74, 144, 217, 0.1);
+}
+
+.opt-btn.opt-selected {
+  border-color: var(--accent-blue);
+  background: rgba(74, 144, 217, 0.2);
+}
+
+.opt-btn.opt-correct {
+  border-color: var(--accent-green);
+  background: rgba(52, 199, 89, 0.25);
+  color: var(--accent-green);
+}
+
+.opt-btn.opt-wrong {
+  border-color: var(--accent-red);
+  background: rgba(255, 69, 58, 0.2);
+  color: var(--accent-red);
+}
+
+.opt-btn.opt-disabled {
+  cursor: default;
+  opacity: 0.85;
+}
+
+/* Option cards in right column */
+.opt-card { padding: 12px; }
+.opt-header { font-weight: 600; margin-bottom: 6px; }
+.opt-fulltext {
+  margin-top: 6px;
+  padding: 10px 12px;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  border-left: 3px solid var(--accent-blue);
+  line-height: 1.6;
+}
+
+/* Dropdown select (still used for forum matching) */
 .matching-select {
   background: var(--bg-secondary);
   border: 1px solid var(--border-color);
