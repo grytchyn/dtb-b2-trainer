@@ -629,23 +629,6 @@
         }
       });
     });
-    
-    // Full-text toggle buttons
-    questionArea.querySelectorAll('.toggle-fulltext').forEach(btn => {
-      btn.addEventListener('click', function() {
-        const target = this.dataset.target;
-        const textBlock = document.getElementById(target);
-        if (textBlock) {
-          if (textBlock.style.display === 'none' || !textBlock.style.display) {
-            textBlock.style.display = 'block';
-            this.textContent = '📖 Скрыть полный текст';
-          } else {
-            textBlock.style.display = 'none';
-            this.textContent = '📖 Показать полный текст';
-          }
-        }
-      });
-    });
   }
 
   // ===== CHECK ANSWERS =====

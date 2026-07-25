@@ -98,6 +98,46 @@ const DTB_DATA = {
       ]
     },
     {
+      "id": "lt1_v1_neu_20250207",
+      "title": "Lesen Teil 1 (Version 1) — Neue Version 07.02.2025 Test 100221",
+      "type": "matching",
+      "instruction": "Welche Überschrift (a-h) passt zu welcher Person (1-5)?",
+      "instruction_ru": "Какой заголовок (a-h) подходит какому человеку (1-5)?",
+      "persons": [
+        { "id": 1, "text": "Mariarita wurde entlassen und will sich dagegen wehren.", "translation": "Мариарита была уволена и хочет защищаться.", "correct": "h" },
+        { "id": 2, "text": "Ettorina überlegt, eine Ausbildung im Fremdsprachenbereich zu machen.", "translation": "Этторина думает о получении образования в сфере иностранных языков.", "correct": "c" },
+        { "id": 3, "text": "Thom ist Wissenschaftler und sucht einen Job im internationalen Umfeld.", "translation": "Том — учёный и ищет работу в международной среде.", "correct": "b" },
+        { "id": 4, "text": "Baldassarre möchte erste Berufserfahrungen in verschiedenen Ländern sammeln.", "translation": "Бальдассаре хочет получить первый опыт работы в разных странах.", "correct": "g" },
+        { "id": 5, "text": "Levi fragt sich, wie er neue Kollegen korrekt ansprechen sollte.", "translation": "Леви спрашивает, как правильно обращаться к новым коллегам.", "correct": "e" }
+      ],
+      "options": [
+        { "id": "a", "text": "Auf ins Abenteuer!", "translation": "Вперёд к приключениям!",
+          "full_text": "Du hast Lust auf Sonne, Strand und eine fremde Sprache? Eine Sprachreise ermöglicht es dir, nicht nur Land und Leute kennenzulernen, sondern auch deine frisch erworbenen Fähigkeiten direkt anzuwenden. Wo kannst du welche Sprachen lernen?",
+          "full_text_ru": "У тебя есть желание к солнцу, пляжу и иностранному языку? Языковая поездка позволяет не только узнать страну и людей, но и сразу применить навыки." },
+        { "id": "b", "text": "Innovativer Klimaschutz.", "translation": "Инновационная защита климата.",
+          "full_text": "Deutschland hat in der Forschung auf der ganzen Welt ein hohes Ansehen. Das Land arbeitet in den Bereichen Umweltschutz und Meeresbiologie eng mit anderen Ländern zusammen. So fördert die Bundesrepublik Deutschland Austauschprogramme zwischen internationalen Forschern.",
+          "full_text_ru": "Германия пользуется высоким авторитетом в исследованиях. Страна сотрудничает в сферах экологии и морской биологии с другими странами." },
+        { "id": "c", "text": "Job mit guten Zukunftsaussichten.", "translation": "Работа с хорошими перспективами на будущее.",
+          "full_text": "Wer verschiedene Sprachen fließend beherrscht und zwischen ihnen ohne Mühe hin- und herwechseln kann, ist der geborene Fremdsprachenkorrespondent. Es gibt unterschiedliche Möglichkeiten und Wege, diesen Beruf zu erlernen und damit die eigene Leidenschaft für Sprachen auszuleben.",
+          "full_text_ru": "Тот, кто свободно владеет языками — прирождённый корреспондент. Есть разные пути освоить эту профессию." },
+        { "id": "d", "text": "Nutzen Sie das Recht für sich!", "translation": "Используйте право для себя!",
+          "full_text": "Baumert & Partner helfen Ihnen, Ihr Recht durchzusetzen. Im Interview geben die Experten für Familienrecht Tipps zu folgenden Fragen: Wie gehen Sie aus einer Scheidung als Sieger hervor? Wie können Sie sich im Sorgerechtsstreit behaupten? Und welcher Anteil des Gehalts Ihres Expartners steht Ihnen zu? mehr ...",
+          "full_text_ru": "Baumert & Partner помогают отстоять права. Эксперты дают советы по семейному праву." },
+        { "id": "e", "text": "Umgangsformen im Berufsalltag.", "translation": "Правила поведения в повседневной работе.",
+          "full_text": "Gewisse Verhaltensweisen, die im privaten Kontext völlig in Ordnung sind, können auf der Arbeit zu unangenehmen Stolpersteinen werden. Wie kleide ich mich richtig im Büro? Duzen oder siezen? Welche Themen sollten Sie im Smalltalk vermeiden?",
+          "full_text_ru": "Определённые модели поведения могут стать проблемами на работе. Как одеваться? «Ты» или «Вы»?" },
+        { "id": "f", "text": "Souverän am Telefon.", "translation": "Уверенно по телефону.",
+          "full_text": "Die Begrüßung am Telefon dauert in der Regel nur zwei bis drei Sekunden, ist aber für den ersten Eindruck entscheidend. Die richtige Formulierung hängt davon ab, ob es sich um ein eingehendes Telefonat oder einen aktiven Anruf handelt. Worauf sollen Sie achten? mehr ...",
+          "full_text_ru": "Приветствие по телефону длится 2-3 секунды. Формулировка зависит от типа звонка." },
+        { "id": "g", "text": "Warum nicht mal ganz weit weg?", "translation": "Почему бы не уехать далеко?",
+          "full_text": "Du träumst von einem Job im Ausland? Dann knüpfe erste Kontakte durch ein Praktikum. Ohne großen Aufwand kannst du so auch deine Sprachkenntnisse perfektionieren. Aber es gibt noch mehr überzeugende Gründe für ein Auslandspraktikum. mehr ...",
+          "full_text_ru": "Мечтаешь о работе за границей? Наладь контакты через практику." },
+        { "id": "h", "text": "Zahl der Klagen rückläufig.", "translation": "Число исков сокращается.",
+          "full_text": "Seit einigen Jahren geht die Zahl der Kündigungsschutzklagen kontinuierlich zurück, das bestätigt der Deutsche Anwaltsverein. Warum nur jeder Fünfte nach einer Kündigung Klage bei Gericht einreicht, warum es sich trotzdem für Sie lohnen kann und wie Sie dabei vorgehen müssen, erklärt der Arbeitsrechtsexperte Lars Hansson.",
+          "full_text_ru": "Число исков о защите от увольнения снижается. Почему только каждый пятый подаёт в суд?" }
+      ]
+    },
+    {
       "id": "lt1_v2",
       "title": "Lesen Teil 1 (Version 2)",
       "type": "matching",
