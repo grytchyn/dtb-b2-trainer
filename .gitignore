@@ -1,0 +1,8 @@
+# Audio files are large but within GitHub limit
+# No node_modules or build artifacts
+
+# OS files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
